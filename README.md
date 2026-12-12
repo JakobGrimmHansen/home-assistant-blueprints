@@ -27,7 +27,6 @@ Each blueprint contains a `source_url` pointing back to this repo. To get the la
 automation/
   room-light-state-machine/
     my_lights_automation.yaml   # the blueprint
-    state-machine.puml          # PlantUML state diagram
     README.md
   curtain-remote-control/
     my_curtain_automation.yaml

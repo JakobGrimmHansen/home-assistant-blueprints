@@ -40,8 +40,7 @@ stateDiagram-v2
 ```
 
 Not drawn: `room_manual_off_force` sends any state to `manual_off`, and `room_auto_mode_enable`
-returns to `auto_on` (motion present) or `auto_off` (no motion). The original PlantUML diagram is in
-[`state-machine.puml`](state-machine.puml).
+returns to `auto_on` (motion present) or `auto_off` (no motion).
 
 ## Setup
 
