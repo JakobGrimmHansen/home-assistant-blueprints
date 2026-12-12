@@ -80,12 +80,11 @@ action:
                 entity_id: !input curtain_state_helper
                 state: "Closed"
         sequence:
-          - action: input_select.set_options
+          - action: input_select.select_option
             target:
               entity_id: !input curtain_state_helper
             data:
-              options:
-                - "Closed"
+              option: "Closed"
           - action: scene.turn_on
             target: !input scene_close
 
@@ -99,12 +98,11 @@ action:
                 entity_id: !input curtain_state_helper
                 state: "Open"
         sequence:
-          - action: input_select.set_options
+          - action: input_select.select_option
             target:
               entity_id: !input curtain_state_helper
             data:
-              options:
-                - "Open"
+              option: "Open"
           - action: scene.turn_on
             target: !input scene_open
 
@@ -118,12 +116,11 @@ action:
                 entity_id: !input curtain_state_helper
                 state: "Privacy"
         sequence:
-          - action: input_select.set_options
+          - action: input_select.select_option
             target:
               entity_id: !input curtain_state_helper
             data:
-              options:
-                - "Privacy"
+              option: "Privacy"
           - action: scene.turn_on
             target: !input scene_privacy
 
@@ -137,11 +134,10 @@ action:
                 entity_id: !input curtain_state_helper
                 state: "SemiPrivacy"
         sequence:
-          - action: input_select.set_options
+          - action: input_select.select_option
             target:
               entity_id: !input curtain_state_helper
             data:
-              options:
-                - "SemiPrivacy"
+              option: "SemiPrivacy"
           - action: scene.turn_on
             target: !input scene_semi_privacy
