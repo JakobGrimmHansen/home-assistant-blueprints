@@ -65,7 +65,8 @@ Pick a **Room Name** (e.g. `living_room`). Your buttons use this name to talk to
 
 ### 4. Connect your buttons
 The blueprint is hardware-independent: it listens for events, so any button, remote or dashboard can control it.
-Fire the event from a small automation for your button:
+The easiest way is the companion [Room Button Controller](../room-button-controller/) blueprint:
+one small automation per button, no YAML. Or fire the event yourself from any automation:
 
 ```yaml
 action:

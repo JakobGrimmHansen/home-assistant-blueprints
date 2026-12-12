@@ -1,0 +1,121 @@
+blueprint:
+  name: Room Button Controller
+  description: >-
+    Companion to the Room Light State Machine blueprint.
+
+    Turns presses on a Zigbee2MQTT button or wall switch into room events:
+    - Short press -> room_manual_toggle (steps through the manual light cycle)
+    - Long press up / down -> room_auto_mode_enable (hands the room back to automatic mode)
+
+    Works with any MQTT remote: pick the action names from the list or type your own
+    (check Zigbee2MQTT -> device -> Exposes for the names your device sends).
+  domain: automation
+  author: Jakob Grimm Hansen
+
+  input:
+    remote_device:
+      name: Button / Switch
+      description: The Zigbee2MQTT device whose presses control the room.
+      selector:
+        device:
+          integration: mqtt
+
+    room_name:
+      name: Room Name
+      description: >-
+        Must match the Room Name used in the room's Room Light State Machine automation
+        (for example living_room).
+      selector:
+        text:
+
+    toggle_action:
+      name: Short Press Action
+      description: Action that steps through the manual light cycle.
+      default: toggle_s2
+      selector:
+        select:
+          custom_value: true
+          options:
+            - toggle_s1
+            - toggle_s2
+            - toggle_s3
+            - toggle_s4
+            - single
+            - toggle
+
+    auto_up_action:
+      name: Long Press Up Action
+      description: Action that returns the room to automatic mode.
+      default: brightness_move_up_s2
+      selector:
+        select:
+          custom_value: true
+          options:
+            - brightness_move_up_s1
+            - brightness_move_up_s2
+            - brightness_move_up_s3
+            - brightness_move_up_s4
+            - hold
+            - brightness_move_up
+
+    auto_down_action:
+      name: Long Press Down Action
+      description: >-
+        Second action that also returns the room to automatic mode.
+        Set it to the same value as Long Press Up if your device only has one long press.
+      default: brightness_move_down_s2
+      selector:
+        select:
+          custom_value: true
+          options:
+            - brightness_move_down_s1
+            - brightness_move_down_s2
+            - brightness_move_down_s3
+            - brightness_move_down_s4
+            - hold
+            - brightness_move_down
+
+mode: single
+
+triggers:
+  - trigger: device
+    domain: mqtt
+    device_id: !input remote_device
+    type: action
+    subtype: !input toggle_action
+    id: manual_toggle
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input remote_device
+    type: action
+    subtype: !input auto_up_action
+    id: auto_mode
+
+  - trigger: device
+    domain: mqtt
+    device_id: !input remote_device
+    type: action
+    subtype: !input auto_down_action
+    id: auto_mode
+
+variables:
+  room: !input room_name
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: manual_toggle
+        sequence:
+          - event: room_manual_toggle
+            event_data:
+              room: "{{ room }}"
+
+      - conditions:
+          - condition: trigger
+            id: auto_mode
+        sequence:
+          - event: room_auto_mode_enable
+            event_data:
+              room: "{{ room }}"
